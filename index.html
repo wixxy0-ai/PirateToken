@@ -1,145 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Pirate Shop</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="bg"></div>
-<div class="blobs"><i></i><i></i><i></i></div>
-<div class="grain"></div>
-<div class="vign"></div>
-<div class="glow" id="glow"></div>
-
-<div class="shell">
-  <div class="topbar">
-    <div class="back" id="back"></div>
-    <div class="tabs">
-      <div class="tab">V-Bucks</div>
-      <div class="tab on">Pirate Shop</div>
-    </div>
-    <div class="acct"><span id="acctName">Gift Giver</span><span class="fbt">F</span></div>
+  <div class="bg">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <div class="grain"></div>
+    <div class="vignette"></div>
   </div>
+  <div id="glow" class="glow"></div>
 
-  <h1 class="title">Pirate Shop</h1>
-  <div class="powered"><span class="shield"></span>Powered by the Epic Games Store</div>
+  <header class="topbar">
+    <button id="back" class="icon-btn" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <nav class="tabs">
+      <button class="tab" data-tab="vbucks">V-Bucks</button>
+      <button class="tab on" data-tab="shop">Pirate Shop</button>
+    </nav>
+    <div class="acct"><span id="acctName">Gift Giver</span><span class="badge">F</span></div>
+  </header>
 
-  <div class="searchwrap">
-    <h2>Select a player to receive your gift</h2>
-    <div class="searchbar" id="searchbar">
-      <input id="q" placeholder="Enter recipient username" autocomplete="off" spellcheck="false">
-      <button id="searchBtn">Search User</button>
+  <main>
+    <div class="head">
+      <h1>PIRATE SHOP</h1>
+      <p class="credit"><span class="badge sm">F</span> Powered by the Epic Games Store</p>
     </div>
-    <div class="searching" id="searching" hidden>Searching</div>
-    <div class="suggest" id="suggest"></div>
-  </div>
 
-  <div class="cards" id="cards"></div>
-</div>
-
-<div class="overlay" id="ovCheckout">
-  <div class="sheet">
-    <button class="x" id="chkX" aria-label="Close"></button>
-    <div class="summary">
-      <p class="eyebrow">Checkout</p>
-      <div class="item">
-        <div class="thumb" id="chkThumb"></div>
-        <div class="t"><b id="chkTitle"></b><span>Gift purchase</span></div>
+    <section class="search-block">
+      <h2>Select a player to receive your gift</h2>
+      <div class="searchbar" id="searchbar">
+        <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Enter a player name" maxlength="24" />
+        <button id="searchBtn" class="search-btn">Search User</button>
       </div>
+      <div id="searching" class="searching" hidden></div>
+      <div id="results" class="results"></div>
+      <div id="gifting" class="gifting" hidden>
+        <img id="giftPfpSmall" alt="" />
+        <span>Gifting to <b id="giftName"></b></span>
+        <button id="clearGift" class="link">Change</button>
+      </div>
+    </section>
+
+    <section id="cards" class="cards locked"></section>
+
+    <p class="foot">All purchases are final. V-Bucks and the Pirate Shop are not real. Probably.</p>
+  </main>
+
+  <div id="ovCheckout" class="overlay">
+    <div class="sheet">
+      <button id="chkX" class="icon-btn close" aria-label="Close">&times;</button>
+      <div class="sheet-grid">
+        <div class="summary">
+          <div class="thumb" id="chkThumb"></div>
+          <h3 id="chkTitle"></h3>
+          <div class="rows">
+            <div><span>Subtotal</span><span id="chkSub"></span></div>
+            <div><span>Epic Rewards</span><span class="muted">Included</span></div>
+            <div class="total"><span>Total</span><span id="chkTot"></span></div>
+          </div>
+        </div>
+        <div class="pay">
+          <h4>Payment method</h4>
+          <div class="paylist">
+            <button class="pm on" data-pm="card"><span class="dot"></span><span class="pm-t">Credit or debit card</span><span class="pm-b" id="balTxt"></span></button>
+            <button class="pm" data-pm="paypal"><span class="dot"></span><span class="pm-t">PayPal</span></button>
+            <button class="pm" data-pm="apple"><span class="dot"></span><span class="pm-t">Apple Pay</span></button>
+          </div>
+          <button id="giftBtn" class="gift"><img id="giftPfp" alt="" /><span>Gift</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ovProc" class="overlay center">
+    <div class="proc">
+      <div class="spinner"></div>
+      <h3 id="procStep">Contacting the store</h3>
+      <div class="bar"><i id="progBar"></i></div>
+      <p>Do not close this window.</p>
+    </div>
+  </div>
+
+  <div id="ovDone" class="overlay center">
+    <div class="receipt">
+      <div class="stamp">GIFT SENT</div>
+      <h3>Gift sent</h3>
+      <p class="sub" id="roUser"></p>
       <div class="rows">
-        <div><span>Subtotal</span><span id="chkSub"></span></div>
-        <div><span>Epic Rewards</span><span class="green">Included</span></div>
+        <div><span>Item</span><span id="roItem"></span></div>
+        <div><span>Date</span><span id="roDate"></span></div>
+        <div><span>Receipt</span><span id="roId"></span></div>
+        <div class="total"><span>Total</span><span id="roTotal"></span></div>
       </div>
-      <div class="total"><span>Total</span><span id="chkTot"></span></div>
-    </div>
-    <div class="paypane">
-      <p class="eyebrow">Payment method</p>
-      <div class="pm on">
-        <span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg></span>
-        <span class="t">Credit or debit card<span class="sub" id="balTxt">$0.00 available</span></span>
-        <span class="dot"></span>
-      </div>
-      <div class="pm">
-        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 17V8.5h3.2a2.9 2.9 0 0 1 0 5.8H10"/></svg></span>
-        <span class="t">PayPal</span>
-        <span class="dot"></span>
-      </div>
-      <div class="pm">
-        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 16V8l5 8V8"/></svg></span>
-        <span class="t">Apple Pay</span>
-        <span class="dot"></span>
-      </div>
-      <button class="giftbtn" id="giftBtn"><span>Gift</span><img id="giftPfp" alt=""></button>
-      <p class="legal">By selecting Gift, you authorize this purchase and send the selected item to the chosen player.</p>
+      <button id="doneBtn" class="gift wide">Done</button>
     </div>
   </div>
-</div>
 
-<div class="overlay" id="ovProc">
-  <div class="box"><div class="spin"></div><h4>Processing payment</h4><p>This usually takes a few seconds</p></div>
-</div>
-
-<div class="overlay" id="ovDone">
-  <div class="box">
-    <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
-    <h4>Payment successful</h4><p>Your gift has been sent</p>
-    <div class="rcpt">
-      <div><span>Item</span><b id="roItem"></b></div>
-      <div><span>Recipient</span><b id="roUser"></b></div>
-      <div><span>Date</span><b id="roDate"></b></div>
-      <div><span>Order</span><b id="roId"></b></div>
-      <div><span>Total</span><b id="roTotal"></b></div>
+  <div id="ovDecline" class="overlay center">
+    <div class="decline">
+      <div class="stamp-x">DECLINED</div>
+      <h3>Gift declined</h3>
+      <p class="sub"><b id="declUser"></b> turned down your gift.</p>
+      <p class="reason" id="declReason"></p>
+      <button id="declClose" class="ghost wide">Close</button>
     </div>
-    <button class="donebtn" id="doneBtn">Done</button>
   </div>
-</div>
 
-<div class="mod" id="mod">
-  <header><h3>Mod Menu</h3><span class="k">R-SHIFT</span></header>
-  <div class="body">
-    <div class="grp">
-      <label>Delays (ms)</label>
-      <div class="row"><span class="n">Search</span><input type="range" data-delay="search" min="0" max="4000" step="50"><span class="v"></span></div>
-      <div class="row"><span class="n">Open checkout</span><input type="range" data-delay="open" min="0" max="3000" step="50"><span class="v"></span></div>
-      <div class="row"><span class="n">Processing</span><input type="range" data-delay="process" min="200" max="9000" step="100"><span class="v"></span></div>
-      <div class="row"><span class="n">Success</span><input type="range" data-delay="success" min="0" max="4000" step="50"><span class="v"></span></div>
-      <div class="row"><span class="n">Random jitter</span><input type="range" data-delay="jitter" min="0" max="1500" step="25"><span class="v"></span></div>
+  <aside id="mod" class="mod">
+    <div class="modhead">
+      <b>Mod Menu</b>
+      <span>Right Shift</span>
+      <button id="modClose" class="icon-btn" aria-label="Close">&times;</button>
     </div>
-    <div class="grp">
-      <label>Products</label>
-      <div id="prodEditor"></div>
-    </div>
-    <div class="grp">
-      <label>Pfps</label>
-      <div class="pfps" id="pfpList"></div>
-      <p class="hint">Shown next to the searched name. Remove any you do not want in rotation.</p>
-      <button class="bigbtn" id="addFiles">Load pfps from files</button>
-      <input type="file" id="filePick" accept="image/*" multiple hidden>
-      <button class="bigbtn" id="resetPfps">Reset pfps to defaults</button>
-    </div>
-    <div class="grp">
-      <label>Recipient card</label>
-      <label class="chk2"><input type="checkbox" id="randLevel" checked>Randomise level and join date</label>
-      <div class="row"><span class="n">Min level</span><input class="inp" id="minLvl" type="number" value="12"></div>
-      <div class="row"><span class="n">Max level</span><input class="inp" id="maxLvl" type="number" value="340"></div>
-    </div>
-    <div class="grp">
-      <label>Balance shown</label>
-      <input class="inp" id="balance" value="$64.99 available">
-    </div>
-    <div class="grp">
-      <label>Your name</label>
-      <input class="inp" id="myName" value="Gift Giver">
-    </div>
-    <button class="bigbtn" id="jumpDone">Jump to success screen</button>
-    <button class="bigbtn danger" id="resetAll">Reset everything</button>
-    <p class="hint">Right Shift toggles this. Esc closes it.</p>
-  </div>
-</div>
+    <div class="modbody">
+      <section>
+        <h3>Delays</h3>
+        <div class="row"><label>Search <span class="v"></span></label><input type="range" data-delay="search" min="0" max="4000" step="50" /></div>
+        <div class="row"><label>Open <span class="v"></span></label><input type="range" data-delay="open" min="0" max="2000" step="25" /></div>
+        <div class="row"><label>Process <span class="v"></span></label><input type="range" data-delay="process" min="400" max="9000" step="100" /></div>
+        <div class="row"><label>Success <span class="v"></span></label><input type="range" data-delay="success" min="0" max="2000" step="25" /></div>
+        <div class="row"><label>Jitter <span class="v"></span></label><input type="range" data-delay="jitter" min="0" max="1200" step="25" /></div>
+      </section>
 
-<div class="toast" id="toast"></div>
-<script src="app.js"></script>
+      <section>
+        <h3>Chance</h3>
+        <div class="row"><label>No-avatar pfps <span class="v" id="blankV"></span></label><input type="range" id="blankRange" min="0" max="50" step="1" /></div>
+        <div class="row"><label>Gift decline <span class="v" id="declV"></span></label><input type="range" id="declRange" min="0" max="100" step="1" /></div>
+        <label class="check"><input type="checkbox" id="forceDecline" /> Force decline on next gift</label>
+      </section>
+
+      <section>
+        <h3>Products</h3>
+        <div id="prodEditor"></div>
+      </section>
+
+      <section>
+        <h3>Pfps</h3>
+        <div id="pfpList" class="plist"></div>
+        <div class="btnrow">
+          <button id="addFiles" class="mini">Add pfps</button>
+          <button id="resetPfps" class="mini ghost">Reset</button>
+        </div>
+        <input type="file" id="filePick" accept="image/*" multiple hidden />
+      </section>
+
+      <section>
+        <h3>Account</h3>
+        <label class="check"><input type="checkbox" id="randLevel" /> Random level</label>
+        <div class="duo">
+          <input id="minLvl" type="number" placeholder="Min" />
+          <input id="maxLvl" type="number" placeholder="Max" />
+        </div>
+        <input id="balance" type="text" placeholder="Balance text" />
+        <input id="myName" type="text" placeholder="Account name" />
+      </section>
+
+      <section>
+        <div class="btnrow">
+          <button id="jumpDone" class="mini">Jump to receipt</button>
+          <button id="resetAll" class="mini ghost">Reset all</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
